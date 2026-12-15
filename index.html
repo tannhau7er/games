@@ -1,60 +1,75 @@
 <!doctype html>
 <html lang="ru">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f6f8">
   <meta name="description" content="Каталог браузерных игр — выбери жанр и играй.">
-  <title>Playroom — браузерные игры</title>
+  <title>TanGame — браузерные игры</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
   <div class="app">
     <main class="main">
       <header class="mobile-header">
-        <a class="brand" href="#"><span class="brand-mark">P</span><span>playroom</span></a>
+        <a class="brand" href="https://tannhau7er.github.io/games/">
+          <span class="brand-mark">P</span>
+          <span>TanGame</span>
+        </a>
         <button class="mobile-theme" id="mobile-theme-toggle" type="button" aria-label="Переключить тему">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path>
+          </svg>
         </button>
       </header>
 
       <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#" aria-label="Playroom — главная">
-        <span class="brand-mark">P</span><span>playroom</span>
-      </a>
+        <a class="brand" href="https://tannhau7er.github.io/games/" aria-label="TanGame — главная">
+          <div class="brand-mark">
+            <img src="TanGames_Logo128.png" alt="Логотип">
+          </div>
+          <span>TanGame</span>
+        </a>
 
-      <label class="search-label" for="game-search">Поиск игр</label>
-      <div class="search-wrap">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
-        <input id="game-search" type="search" placeholder="Название игры..." autocomplete="off">
-      </div>
+        <label class="search-label" for="game-search">Поиск игр</label>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+            <path d="m16 16 5 5"></path>
+          </svg>
+          <input id="game-search" type="search" placeholder="Название игры..." autocomplete="off">
+        </div>
 
-      <div class="filter-heading">Жанры</div>
-      <div class="filters" id="genre-filters">
-        <label class="filter"><input type="checkbox" value="all" checked><span>Все игры</span></label>
-        <label class="filter"><input type="checkbox" value="Казуальные"><span>Казуальные</span></label>
-        <label class="filter"><input type="checkbox" value="Стратегии"><span>Стратегии</span></label>
-        <label class="filter"><input type="checkbox" value="Приключения"><span>Приключения</span></label>
-        <label class="filter"><input type="checkbox" value="Платформеры"><span>Платформеры</span></label>
-        <label class="filter"><input type="checkbox" value="Головоломки"><span>Головоломки</span></label>
-        <label class="filter"><input type="checkbox" value="Гонки"><span>Гонки</span></label>
-      </div>
+        <div class="filter-heading">Жанры</div>
+        <div class="filters" id="genre-filters">
+          <label class="filter"><input type="checkbox" value="all" checked><span>Все игры</span></label>
+          <label class="filter"><input type="checkbox" value="Казуальные"><span>Казуальные</span></label>
+          <label class="filter"><input type="checkbox" value="Стратегии"><span>Стратегии</span></label>
+          <label class="filter"><input type="checkbox" value="Приключения"><span>Приключения</span></label>
+          <label class="filter"><input type="checkbox" value="Платформеры"><span>Платформеры</span></label>
+          <label class="filter"><input type="checkbox" value="Головоломки"><span>Головоломки</span></label>
+          <label class="filter"><input type="checkbox" value="Гонки"><span>Гонки</span></label>
+        </div>
 
-      <div class="sidebar-bottom">
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">
-          <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path></svg>
-          <span>Сменить тему</span>
-        </button>
-        <small>© 2026 Playroom</small>
-      </div>
-    </aside>
+        <div class="sidebar-bottom">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">
+            <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path>
+            </svg>
+            <span>Сменить тему</span>
+          </button>
+          <small>© 2026 TanGame</small>
+        </div>
+      </aside>
 
       <div class="content">
         <div class="page-top">
           <div>
             <p class="eyebrow">КАТАЛОГ</p>
             <h1 id="section-title">Все игры</h1>
-            <p class="page-description">Выбирай игру и запускай прямо в браузере.</p>
+            <p class="page-description">Играй прямо в браузере.</p>
           </div>
           <span class="games-count" id="games-count">6 игр</span>
         </div>
@@ -139,8 +154,8 @@
       const visible = games.filter(game =>
         (!genres.length || genres.includes(game.genre)) &&
         (game.title.toLocaleLowerCase("ru").includes(query) ||
-         game.description.toLocaleLowerCase("ru").includes(query) ||
-         game.genre.toLocaleLowerCase("ru").includes(query))
+          game.description.toLocaleLowerCase("ru").includes(query) ||
+          game.genre.toLocaleLowerCase("ru").includes(query))
       );
 
       title.textContent = genres.length === 1 ? genres[0] : genres.length ? "Выбранные жанры" : "Все игры";
@@ -190,9 +205,9 @@
 
     function setTheme(theme) {
       document.documentElement.dataset.theme = theme;
-      localStorage.setItem("playroom-theme", theme);
+      localStorage.setItem("tangame-theme", theme);
     }
-    const savedTheme = localStorage.getItem("playroom-theme");
+    const savedTheme = localStorage.getItem("tangame-theme");
     setTheme(savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
     document.getElementById("theme-toggle").addEventListener("click", () =>
       setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
@@ -202,4 +217,5 @@
     renderGames();
   </script>
 </body>
+
 </html>
