@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Игры</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #1a1a1a; color: white; }
+    </style>
+    
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+      const tg = window.Telegram?.WebApp;
+      if (tg) {
+        tg.ready();
+        tg.expand();
+        if (tg.requestFullscreen) {
+          tg.requestFullscreen();
+        }
+      }
+    </script>
+</head>
+<body>
+    <h1>Diving Fih</h1>
+    <a href="DivingFih/index.html" class="btn">Играть</a>
+
+    <style>
+      .btn {
+        display: inline-block;
+        padding: 12px 24px;
+        background-color: #007bff;
+        color: #ffffff;
+        text-decoration: none;
+        border-radius: 6px;
+        font-family: sans-serif;
+        font-size: 16px;
+        transition: background-color 0.2s;
+      }
+    
+      .btn:hover {
+        background-color: #0056b3;
+      }
+    </style>
+</body>
+</html>
