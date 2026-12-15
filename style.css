@@ -7,8 +7,8 @@
   --text: #20232b;
   --muted: #737b89;
   --border: #e4e7ec;
-  --accent: #6258df;
-  --accent-hover: #5147c8;
+  --accent: #2180e5;
+  --accent-hover: #1a68bb;
   --shadow: 0 5px 22px rgba(28, 35, 54, .055);
 }
 
@@ -20,8 +20,8 @@
   --text: #f1f2f5;
   --muted: #a0a7b4;
   --border: #343944;
-  --accent: #938bff;
-  --accent-hover: #aaa4ff;
+  --accent: #2180e5;
+  --accent-hover: #1a68bb;
   --shadow: 0 5px 22px rgba(0, 0, 0, .15);
 }
 
