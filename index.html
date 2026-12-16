@@ -6,8 +6,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f6f8">
   <meta name="description" content="Каталог браузерных игр — выбери жанр и играй.">
-  <title>TanGame — браузерные игры</title>
+  <title>TanGames — браузерные игры</title>
   <link rel="stylesheet" href="style.css">
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+      const tg = window.Telegram?.WebApp;
+      if (tg) {
+        tg.ready();
+        tg.expand();
+        if (tg.requestFullscreen) {
+          tg.requestFullscreen();
+        }
+      }
+    </script>
 </head>
 
 <body>
@@ -16,7 +28,7 @@
       <header class="mobile-header">
         <a class="brand" href="https://tannhau7er.github.io/games/">
           <span class="brand-mark">P</span>
-          <span>TanGame</span>
+          <span>TanGames</span>
         </a>
         <button class="mobile-theme" id="mobile-theme-toggle" type="button" aria-label="Переключить тему">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -28,9 +40,9 @@
       <aside class="sidebar" id="sidebar">
         <a class="brand" href="https://tannhau7er.github.io/games/" aria-label="TanGame — главная">
           <div class="brand-mark">
-            <img src="TanGames_Logo128.png" alt="Логотип" width="34" height="34">
+            <img src="TanGamesLogo.png" alt="Логотип" width="34" height="34">
           </div>
-          <span>TanGame</span>
+          <span>TanGames</span>
         </a>
 
         <label class="search-label" for="game-search">Поиск игр</label>
@@ -60,7 +72,7 @@
             </svg>
             <span>Сменить тему</span>
           </button>
-          <small>© 2026 TanGame</small>
+          <small>© 2026 TanGames</small>
         </div>
       </aside>
 
@@ -205,9 +217,9 @@
 
     function setTheme(theme) {
       document.documentElement.dataset.theme = theme;
-      localStorage.setItem("tangame-theme", theme);
+      localStorage.setItem("tangames-theme", theme);
     }
-    const savedTheme = localStorage.getItem("tangame-theme");
+    const savedTheme = localStorage.getItem("tangames-theme");
     setTheme(savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
     document.getElementById("theme-toggle").addEventListener("click", () =>
       setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
