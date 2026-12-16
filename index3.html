@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f8">
+  <meta name="description" content="Каталог браузерных игр - выбери жанр и играй.">
+  <title>TanGames</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="TanGamesLogo.png" type="image/png" sizes="any">
+  <link rel="apple-touch-icon" href="TanGamesLogo.png" sizes="180x180">
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      if (tg.requestFullscreen) {
+        tg.requestFullscreen();
+      }
+
+      if (tg.initData) {
+        document.documentElement.classList.add('mini-app');
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <div class="app">
+    <main class="main">
+      <header class="mobile-header">
+        <a class="brand" href="https://tannhau7er.github.io/games/">
+          <span class="brand-mark">
+            <img src="TanGamesLogo.png" alt="Логотип" width="30" height="30">
+          </span>
+          <span>TanGames</span>
+        </a>
+        <button class="mobile-theme" id="mobile-theme-toggle" type="button" aria-label="Переключить тему">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path>
+          </svg>
+        </button>
+      </header>
+
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="https://tannhau7er.github.io/games/" aria-label="TanGame - главная">
+          <div class="brand-mark">
+            <img src="TanGamesLogo.png" alt="Логотип" width="34" height="34">
+          </div>
+          <span>TanGames</span>
+        </a>
+
+        <label class="search-label" for="game-search">Поиск игр</label>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+            <path d="m16 16 5 5"></path>
+          </svg>
+          <input id="game-search" type="search" placeholder="Название игры..." autocomplete="off">
+        </div>
+
+        <div class="filter-heading">Жанры</div>
+        <div class="filters" id="genre-filters">
+          <label class="filter"><input type="checkbox" value="all" checked><span>Все игры</span></label>
+          <label class="filter"><input type="checkbox" value="Казуальные"><span>Казуальные</span></label>
+          <label class="filter"><input type="checkbox" value="Стратегии"><span>Стратегии</span></label>
+          <label class="filter"><input type="checkbox" value="Приключения"><span>Приключения</span></label>
+          <label class="filter"><input type="checkbox" value="Платформеры"><span>Платформеры</span></label>
+          <label class="filter"><input type="checkbox" value="Головоломки"><span>Головоломки</span></label>
+          <label class="filter"><input type="checkbox" value="Гонки"><span>Гонки</span></label>
+        </div>
+
+        <div class="sidebar-bottom">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">
+            <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path>
+            </svg>
+            <span>Сменить тему</span>
+          </button>
+          <small>© 2026 TanGames</small>
+        </div>
+      </aside>
+
+      <div class="content">
+        <div class="page-top">
+          <div>
+            <p class="eyebrow">КАТАЛОГ</p>
+            <h1 id="section-title">Все игры</h1>
+            <p class="page-description">Играй прямо в браузере.</p>
+          </div>
+          <span class="games-count" id="games-count">6 игр</span>
+        </div>
+
+        <section class="game-grid" id="game-grid" aria-label="Список игр">
+          <!-- Карточки генерируются скриптом ниже. -->
+        </section>
+        <p class="empty-state" id="empty-state" hidden>Ничего не найдено. Попробуй изменить запрос или жанр.</p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Замени demo-картинки и ссылки на свои. Для игры укажи реальный URL в поле url.
+    const translations = {
+      ru: {
+        search: "Поиск игр",
+        searchPlaceholder: "Название игры...",
+        genres: "Жанры",
+        all: "Все игры",
+        casual: "Казуальные",
+        strategy: "Стратегии",
+        adventure: "Приключения",
+        platformer: "Платформеры",
+        puzzle: "Головоломки",
+        racing: "Гонки",
+        catalog: "КАТАЛОГ",
+        description: "Выбирай игру и запускай прямо в браузере.",
+        play: "Играть",
+        theme: "Сменить тему",
+        empty: "Ничего не найдено."
+      },
+      en: {
+        search: "Search games",
+        searchPlaceholder: "Game title...",
+        genres: "Genres",
+        all: "All games",
+        casual: "Casual",
+        strategy: "Strategy",
+        adventure: "Adventure",
+        platformer: "Platformers",
+        puzzle: "Puzzle",
+        racing: "Racing",
+        catalog: "CATALOG",
+        description: "Choose a game and play directly in your browser.",
+        play: "Play",
+        theme: "Switch theme",
+        empty: "No games found."
+      }
+    };
+    
+    const games = [
+      {
+        title: {
+          ru: "Ныряющий рыб",
+          en: "Diving Fih"
+        },
+        genre: "Казуальные",
+        description: {
+          ru: "Помоги маленькой рыбке проплыть как можно дальше не касаясь препятствий.",
+          en: "Help the little fish swim as far as possible without touching any obstacles."
+        },
+        images: [
+          "Media/DivingFih_1.png",
+          "Media/DivingFih_2.png"
+        ],
+        url: "DivingFih"
+      },
+      {
+        title: "Неоновая гонка", genre: "Гонки",
+        description: "Уходи от соперников, проходи повороты и устанавливай новые рекорды.",
+        images: [
+          "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=720&q=75",
+          "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=720&q=75"
+        ], url: "#"
+      },
+      {
+        title: "Империя", genre: "Стратегии",
+        description: "Развивай поселение, управляй ресурсами и расширяй свои владения.",
+        images: [
+          "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=720&q=75",
+          "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=720&q=75"
+        ], url: "#"
+      },
+      {
+        title: "Прыжок героя", genre: "Платформеры",
+        description: "Преодолевай препятствия, собирай бонусы и доберись до финиша.",
+        images: [
+          "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=720&q=75",
+          "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=720&q=75"
+        ], url: "#"
+      },
+      {
+        title: "Цветные блоки", genre: "Головоломки",
+        description: "Соединяй элементы, продумывай ходы и очищай игровое поле.",
+        images: [
+          "https://images.unsplash.com/photo-1611996575749-79a3a250f948?auto=format&fit=crop&w=720&q=75",
+          "https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?auto=format&fit=crop&w=720&q=75"
+        ], url: "#"
+      },
+      {
+        title: "Пушистый день", genre: "Казуальные",
+        description: "Небольшая расслабляющая игра для короткого перерыва.",
+        images: [
+          "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=720&q=75",
+          "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=720&q=75"
+        ], url: "#"
+      }
+    ];
+
+    const grid = document.getElementById("game-grid");
+    const search = document.getElementById("game-search");
+    const filterInputs = [...document.querySelectorAll("#genre-filters input")];
+    const title = document.getElementById("section-title");
+    const count = document.getElementById("games-count");
+    const empty = document.getElementById("empty-state");
+
+    function selectedGenres() {
+      const checked = filterInputs.filter(input => input.checked).map(input => input.value);
+      return checked.includes("all") || checked.length === 0 ? [] : checked;
+    }
+
+    function renderGames() {
+      const query = search.value.trim().toLocaleLowerCase("ru");
+      const genres = selectedGenres();
+      const visible = games.filter(game =>
+        (!genres.length || genres.includes(game.genre)) &&
+        (game.title.toLocaleLowerCase("ru").includes(query) ||
+          game.description.toLocaleLowerCase("ru").includes(query) ||
+          game.genre.toLocaleLowerCase("ru").includes(query))
+      );
+
+      title.textContent = genres.length === 1 ? genres[0] : genres.length ? "Выбранные жанры" : "Все игры";
+      count.textContent = `${visible.length} ${visible.length === 1 ? "игра" : visible.length < 5 ? "игры" : "игр"}`;
+      empty.hidden = visible.length !== 0;
+      grid.innerHTML = visible.map((game, index) => `
+        <article class="game-card">
+          <div class="gallery" data-gallery="${games.indexOf(game)}">
+            <img class="game-image" src="${game.images[0]}" alt="${game.title}" loading="lazy">
+            ${game.images.length > 1 ? `
+              <button class="gallery-arrow prev" type="button" aria-label="Предыдущее изображение" data-step="-1">‹</button>
+              <button class="gallery-arrow next" type="button" aria-label="Следующее изображение" data-step="1">›</button>
+              <span class="gallery-counter">1 / ${game.images.length}</span>` : ""}
+          </div>
+          <div class="card-body">
+            <h2>${game.title}</h2>
+            <span class="genre-tag">${game.genre}</span>
+            <p>${game.description}</p>
+            <a class="play-button" href="${game.url}" ${game.url === "#" ? 'aria-label="Добавь ссылку на игру в массиве games"' : ""}>Играть <span aria-hidden="true">▶</span></a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    filterInputs.forEach(input => input.addEventListener("change", () => {
+      if (input.value === "all" && input.checked) {
+        filterInputs.filter(item => item !== input).forEach(item => item.checked = false);
+      } else if (input.checked) {
+        filterInputs.find(item => item.value === "all").checked = false;
+      }
+      if (!filterInputs.some(item => item.checked)) filterInputs[0].checked = true;
+      renderGames();
+    }));
+    search.addEventListener("input", renderGames);
+
+    grid.addEventListener("click", event => {
+      const button = event.target.closest("[data-step]");
+      if (!button) return;
+      const gallery = button.closest(".gallery");
+      const game = games[Number(gallery.dataset.gallery)];
+      let current = Number(gallery.dataset.current || 0);
+      current = (current + Number(button.dataset.step) + game.images.length) % game.images.length;
+      gallery.dataset.current = current;
+      gallery.querySelector(".game-image").src = game.images[current];
+      gallery.querySelector(".gallery-counter").textContent = `${current + 1} / ${game.images.length}`;
+    });
+
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      localStorage.setItem("tangames-theme", theme);
+    }
+    const savedTheme = localStorage.getItem("tangames-theme");
+    setTheme(savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    document.getElementById("theme-toggle").addEventListener("click", () =>
+      setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+    document.getElementById("mobile-theme-toggle").addEventListener("click", () =>
+      setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+
+    renderGames();
+  </script>
+</body>
+
+</html>

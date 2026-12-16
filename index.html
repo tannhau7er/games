@@ -10,6 +10,31 @@
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="TanGamesLogo.png" type="image/png" sizes="any">
   <link rel="apple-touch-icon" href="TanGamesLogo.png" sizes="180x180">
+  <style>
+    /* Кнопка переключения языка (использует цвета текущей темы) */
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid currentColor;
+      border-radius: 10px;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      cursor: pointer;
+      opacity: .75;
+      transition: opacity .15s;
+    }
+    .lang-toggle:hover { opacity: 1; }
+    .mobile-actions { display: flex; align-items: center; gap: 8px; }
+    .sidebar-bottom .lang-toggle { width: 100%; margin-bottom: 8px; }
+  </style>
 
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script>
@@ -34,51 +59,55 @@
       <header class="mobile-header">
         <a class="brand" href="https://tannhau7er.github.io/games/">
           <span class="brand-mark">
-            <img src="TanGamesLogo.png" alt="Логотип" width="30" height="30">
+            <img src="TanGamesLogo.png" alt="" width="30" height="30" data-i18n-alt="logoAlt">
           </span>
           <span>TanGames</span>
         </a>
-        <button class="mobile-theme" id="mobile-theme-toggle" type="button" aria-label="Переключить тему">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path>
-          </svg>
-        </button>
+        <div class="mobile-actions">
+          <button class="lang-toggle" id="mobile-lang-toggle" type="button" data-i18n-aria="switchLang">EN</button>
+          <button class="mobile-theme" id="mobile-theme-toggle" type="button" data-i18n-aria="theme">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path>
+            </svg>
+          </button>
+        </div>
       </header>
 
       <aside class="sidebar" id="sidebar">
-        <a class="brand" href="https://tannhau7er.github.io/games/" aria-label="TanGame - главная">
+        <a class="brand" href="https://tannhau7er.github.io/games/" data-i18n-aria="home">
           <div class="brand-mark">
-            <img src="TanGamesLogo.png" alt="Логотип" width="34" height="34">
+            <img src="TanGamesLogo.png" alt="" width="34" height="34" data-i18n-alt="logoAlt">
           </div>
           <span>TanGames</span>
         </a>
 
-        <label class="search-label" for="game-search">Поиск игр</label>
+        <label class="search-label" for="game-search" data-i18n="search">Поиск игр</label>
         <div class="search-wrap">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="10.8" cy="10.8" r="6.8"></circle>
             <path d="m16 16 5 5"></path>
           </svg>
-          <input id="game-search" type="search" placeholder="Название игры..." autocomplete="off">
+          <input id="game-search" type="search" placeholder="Название игры..." data-i18n-placeholder="searchPlaceholder" autocomplete="off">
         </div>
 
-        <div class="filter-heading">Жанры</div>
+        <div class="filter-heading" data-i18n="genres">Жанры</div>
         <div class="filters" id="genre-filters">
-          <label class="filter"><input type="checkbox" value="all" checked><span>Все игры</span></label>
-          <label class="filter"><input type="checkbox" value="Казуальные"><span>Казуальные</span></label>
-          <label class="filter"><input type="checkbox" value="Стратегии"><span>Стратегии</span></label>
-          <label class="filter"><input type="checkbox" value="Приключения"><span>Приключения</span></label>
-          <label class="filter"><input type="checkbox" value="Платформеры"><span>Платформеры</span></label>
-          <label class="filter"><input type="checkbox" value="Головоломки"><span>Головоломки</span></label>
-          <label class="filter"><input type="checkbox" value="Гонки"><span>Гонки</span></label>
+          <label class="filter"><input type="checkbox" value="all" checked><span data-genre-label="all">Все игры</span></label>
+          <label class="filter"><input type="checkbox" value="Казуальные"><span data-genre-label="Казуальные">Казуальные</span></label>
+          <label class="filter"><input type="checkbox" value="Стратегии"><span data-genre-label="Стратегии">Стратегии</span></label>
+          <label class="filter"><input type="checkbox" value="Приключения"><span data-genre-label="Приключения">Приключения</span></label>
+          <label class="filter"><input type="checkbox" value="Платформеры"><span data-genre-label="Платформеры">Платформеры</span></label>
+          <label class="filter"><input type="checkbox" value="Головоломки"><span data-genre-label="Головоломки">Головоломки</span></label>
+          <label class="filter"><input type="checkbox" value="Гонки"><span data-genre-label="Гонки">Гонки</span></label>
         </div>
 
         <div class="sidebar-bottom">
-          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">
+          <button class="lang-toggle" id="lang-toggle" type="button" data-i18n-aria="switchLang">EN</button>
+          <button class="theme-toggle" id="theme-toggle" type="button" data-i18n-aria="theme">
             <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path>
             </svg>
-            <span>Сменить тему</span>
+            <span data-i18n="theme">Сменить тему</span>
           </button>
           <small>© 2026 TanGames</small>
         </div>
@@ -87,66 +116,111 @@
       <div class="content">
         <div class="page-top">
           <div>
-            <p class="eyebrow">КАТАЛОГ</p>
+            <p class="eyebrow" data-i18n="catalog">КАТАЛОГ</p>
             <h1 id="section-title">Все игры</h1>
-            <p class="page-description">Играй прямо в браузере.</p>
+            <p class="page-description" data-i18n="description">Играй прямо в браузере.</p>
           </div>
           <span class="games-count" id="games-count">6 игр</span>
         </div>
 
-        <section class="game-grid" id="game-grid" aria-label="Список игр">
+        <section class="game-grid" id="game-grid" data-i18n-aria="gameList" aria-label="Список игр">
           <!-- Карточки генерируются скриптом ниже. -->
         </section>
-        <p class="empty-state" id="empty-state" hidden>Ничего не найдено. Попробуй изменить запрос или жанр.</p>
+        <p class="empty-state" id="empty-state" data-i18n="empty" hidden>Ничего не найдено. Попробуй изменить запрос или жанр.</p>
       </div>
     </main>
   </div>
 
   <script>
-    // Замени demo-картинки и ссылки на свои. Для игры укажи реальный URL в поле url.
+    // ---------- Локализация ----------
     const translations = {
       ru: {
+        pageTitle: "TanGames",
+        metaDescription: "Каталог браузерных игр - выбери жанр и играй.",
+        logoAlt: "Логотип",
+        home: "TanGames - главная",
         search: "Поиск игр",
         searchPlaceholder: "Название игры...",
         genres: "Жанры",
-        all: "Все игры",
-        casual: "Казуальные",
-        strategy: "Стратегии",
-        adventure: "Приключения",
-        platformer: "Платформеры",
-        puzzle: "Головоломки",
-        racing: "Гонки",
         catalog: "КАТАЛОГ",
-        description: "Выбирай игру и запускай прямо в браузере.",
+        description: "Играй прямо в браузере.",
         play: "Играть",
         theme: "Сменить тему",
-        empty: "Ничего не найдено."
+        switchLang: "Switch to English",
+        langButton: "EN",
+        empty: "Ничего не найдено. Попробуй изменить запрос или жанр.",
+        gameList: "Список игр",
+        allGames: "Все игры",
+        selectedGenres: "Выбранные жанры",
+        prevImage: "Предыдущее изображение",
+        nextImage: "Следующее изображение",
+        addLink: "Добавь ссылку на игру в массиве games"
       },
       en: {
+        pageTitle: "TanGames",
+        metaDescription: "A catalog of browser games - pick a genre and play.",
+        logoAlt: "Logo",
+        home: "TanGames - home",
         search: "Search games",
         searchPlaceholder: "Game title...",
         genres: "Genres",
-        all: "All games",
-        casual: "Casual",
-        strategy: "Strategy",
-        adventure: "Adventure",
-        platformer: "Platformers",
-        puzzle: "Puzzle",
-        racing: "Racing",
         catalog: "CATALOG",
-        description: "Choose a game and play directly in your browser.",
+        description: "Play right in your browser.",
         play: "Play",
         theme: "Switch theme",
-        empty: "No games found."
+        switchLang: "Переключить на русский",
+        langButton: "RU",
+        empty: "No games found. Try changing your search or genre.",
+        gameList: "Game list",
+        allGames: "All games",
+        selectedGenres: "Selected genres",
+        prevImage: "Previous image",
+        nextImage: "Next image",
+        addLink: "Add a game link in the games array"
       }
     };
-    
+
+    // Ключ жанра (русский, используется в данных игр) -> подпись
+    const genreLabels = {
+      ru: {
+        all: "Все игры",
+        "Казуальные": "Казуальные",
+        "Стратегии": "Стратегии",
+        "Приключения": "Приключения",
+        "Платформеры": "Платформеры",
+        "Головоломки": "Головоломки",
+        "Гонки": "Гонки"
+      },
+      en: {
+        all: "All games",
+        "Казуальные": "Casual",
+        "Стратегии": "Strategy",
+        "Приключения": "Adventure",
+        "Платформеры": "Platformers",
+        "Головоломки": "Puzzle",
+        "Гонки": "Racing"
+      }
+    };
+
+    // Определение языка: сохранённый -> язык Telegram -> язык браузера
+    function detectLang() {
+      const saved = localStorage.getItem("tangames-lang");
+      if (saved && translations[saved]) return saved;
+      const code = (window.Telegram?.WebApp?.initDataUnsafe?.user?.language_code || navigator.language || "en").toLowerCase();
+      return code.startsWith("ru") ? "ru" : "en";
+    }
+    let lang = detectLang();
+
+    const t = key => translations[lang][key] ?? translations.ru[key] ?? key;
+    // Берёт строку нужного языка из строки или объекта {ru, en}
+    const L = (value, l = lang) =>
+      typeof value === "string" ? value : (value?.[l] ?? value?.ru ?? value?.en ?? "");
+    const genreLabel = (key, l = lang) => genreLabels[l][key] ?? key;
+
+    // Для игр без перевода поле можно оставить строкой - оно покажется на любом языке.
     const games = [
       {
-        title: {
-          ru: "Ныряющий рыб",
-          en: "Diving Fih"
-        },
+        title: { ru: "Ныряющий рыб", en: "Diving Fih" },
         genre: "Казуальные",
         description: {
           ru: "Помоги маленькой рыбке проплыть как можно дальше не касаясь препятствий.",
@@ -159,44 +233,69 @@
         url: "DivingFih"
       },
       {
-        title: "Неоновая гонка", genre: "Гонки",
-        description: "Уходи от соперников, проходи повороты и устанавливай новые рекорды.",
+        title: { ru: "Неоновая гонка", en: "Neon Race" },
+        genre: "Гонки",
+        description: {
+          ru: "Уходи от соперников, проходи повороты и устанавливай новые рекорды.",
+          en: "Outrun your rivals, nail every turn and set new records."
+        },
         images: [
           "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=720&q=75",
           "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=720&q=75"
-        ], url: "#"
+        ],
+        url: "#"
       },
       {
-        title: "Империя", genre: "Стратегии",
-        description: "Развивай поселение, управляй ресурсами и расширяй свои владения.",
+        title: { ru: "Империя", en: "Empire" },
+        genre: "Стратегии",
+        description: {
+          ru: "Развивай поселение, управляй ресурсами и расширяй свои владения.",
+          en: "Grow your settlement, manage resources and expand your domain."
+        },
         images: [
           "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=720&q=75",
           "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=720&q=75"
-        ], url: "#"
+        ],
+        url: "#"
       },
       {
-        title: "Прыжок героя", genre: "Платформеры",
-        description: "Преодолевай препятствия, собирай бонусы и доберись до финиша.",
+        title: { ru: "Прыжок героя", en: "Hero's Leap" },
+        genre: "Платформеры",
+        description: {
+          ru: "Преодолевай препятствия, собирай бонусы и доберись до финиша.",
+          en: "Overcome obstacles, collect bonuses and reach the finish line."
+        },
         images: [
           "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=720&q=75",
           "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=720&q=75"
-        ], url: "#"
+        ],
+        url: "#"
       },
       {
-        title: "Цветные блоки", genre: "Головоломки",
-        description: "Соединяй элементы, продумывай ходы и очищай игровое поле.",
+        title: { ru: "Цветные блоки", en: "Color Blocks" },
+        genre: "Головоломки",
+        description: {
+          ru: "Соединяй элементы, продумывай ходы и очищай игровое поле.",
+          en: "Match pieces, plan your moves and clear the board."
+        },
         images: [
           "https://images.unsplash.com/photo-1611996575749-79a3a250f948?auto=format&fit=crop&w=720&q=75",
           "https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?auto=format&fit=crop&w=720&q=75"
-        ], url: "#"
+        ],
+        url: "#"
       },
       {
-        title: "Пушистый день", genre: "Казуальные",
-        description: "Небольшая расслабляющая игра для короткого перерыва.",
+        title: { ru: "Пушистый день", en: "Fluffy Day" },
+        genre: "Казуальные",
+        description: {
+          ru: "Небольшая расслабляющая игра для короткого перерыва.",
+          en: "A small, relaxing game for a short break."
+        },
         images: [
           "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=720&q=75",
           "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=720&q=75"
-        ], url: "#"
+        ],
+        url: "#"
       }
     ];
 
@@ -207,43 +306,95 @@
     const count = document.getElementById("games-count");
     const empty = document.getElementById("empty-state");
 
+    const escapeHtml = s => String(s).replace(/[&<>"']/g, c =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
     function selectedGenres() {
       const checked = filterInputs.filter(input => input.checked).map(input => input.value);
       return checked.includes("all") || checked.length === 0 ? [] : checked;
     }
 
+    // Склонение: "1 игра / 2 игры / 5 игр", "1 game / 2 games"
+    function gamesCount(n) {
+      if (lang === "ru") {
+        const form = new Intl.PluralRules("ru").select(n);
+        const word = form === "one" ? "игра" : form === "few" ? "игры" : "игр";
+        return `${n} ${word}`;
+      }
+      return `${n} ${n === 1 ? "game" : "games"}`;
+    }
+
+    function matchesQuery(game, query) {
+      if (!query) return true;
+      // Ищем по обоим языкам, чтобы поиск работал независимо от выбранного
+      return ["ru", "en"].some(l =>
+        [L(game.title, l), L(game.description, l), genreLabel(game.genre, l)]
+          .some(text => text.toLocaleLowerCase(l).includes(query))
+      );
+    }
+
     function renderGames() {
-      const query = search.value.trim().toLocaleLowerCase("ru");
+      const query = search.value.trim().toLocaleLowerCase(lang);
       const genres = selectedGenres();
       const visible = games.filter(game =>
-        (!genres.length || genres.includes(game.genre)) &&
-        (game.title.toLocaleLowerCase("ru").includes(query) ||
-          game.description.toLocaleLowerCase("ru").includes(query) ||
-          game.genre.toLocaleLowerCase("ru").includes(query))
+        (!genres.length || genres.includes(game.genre)) && matchesQuery(game, query)
       );
 
-      title.textContent = genres.length === 1 ? genres[0] : genres.length ? "Выбранные жанры" : "Все игры";
-      count.textContent = `${visible.length} ${visible.length === 1 ? "игра" : visible.length < 5 ? "игры" : "игр"}`;
+      title.textContent = genres.length === 1 ? genreLabel(genres[0])
+        : genres.length ? t("selectedGenres") : t("allGames");
+      count.textContent = gamesCount(visible.length);
       empty.hidden = visible.length !== 0;
-      grid.innerHTML = visible.map((game, index) => `
+
+      grid.innerHTML = visible.map(game => {
+        const name = escapeHtml(L(game.title));
+        return `
         <article class="game-card">
           <div class="gallery" data-gallery="${games.indexOf(game)}">
-            <img class="game-image" src="${game.images[0]}" alt="${game.title}" loading="lazy">
+            <img class="game-image" src="${game.images[0]}" alt="${name}" loading="lazy">
             ${game.images.length > 1 ? `
-              <button class="gallery-arrow prev" type="button" aria-label="Предыдущее изображение" data-step="-1">‹</button>
-              <button class="gallery-arrow next" type="button" aria-label="Следующее изображение" data-step="1">›</button>
+              <button class="gallery-arrow prev" type="button" aria-label="${t("prevImage")}" data-step="-1">‹</button>
+              <button class="gallery-arrow next" type="button" aria-label="${t("nextImage")}" data-step="1">›</button>
               <span class="gallery-counter">1 / ${game.images.length}</span>` : ""}
           </div>
           <div class="card-body">
-            <h2>${game.title}</h2>
-            <span class="genre-tag">${game.genre}</span>
-            <p>${game.description}</p>
-            <a class="play-button" href="${game.url}" ${game.url === "#" ? 'aria-label="Добавь ссылку на игру в массиве games"' : ""}>Играть <span aria-hidden="true">▶</span></a>
+            <h2>${name}</h2>
+            <span class="genre-tag">${escapeHtml(genreLabel(game.genre))}</span>
+            <p>${escapeHtml(L(game.description))}</p>
+            <a class="play-button" href="${game.url}" ${game.url === "#" ? `aria-label="${t("addLink")}"` : ""}>${t("play")} <span aria-hidden="true">▶</span></a>
           </div>
-        </article>
-      `).join("");
+        </article>`;
+      }).join("");
     }
 
+    // Применяет язык к статичным элементам страницы
+    function applyLang() {
+      document.documentElement.lang = lang;
+      document.title = t("pageTitle");
+      document.querySelector('meta[name="description"]').setAttribute("content", t("metaDescription"));
+
+      document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => el.placeholder = t(el.dataset.i18nPlaceholder));
+      document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
+      document.querySelectorAll("[data-i18n-alt]").forEach(el => el.alt = t(el.dataset.i18nAlt));
+      document.querySelectorAll("[data-genre-label]").forEach(el => el.textContent = genreLabel(el.dataset.genreLabel));
+      document.querySelectorAll(".lang-toggle").forEach(el => {
+        el.textContent = t("langButton");
+        el.setAttribute("aria-label", t("switchLang"));
+      });
+
+      renderGames();
+    }
+
+    function setLang(next) {
+      lang = next;
+      localStorage.setItem("tangames-lang", lang);
+      applyLang();
+    }
+    const toggleLang = () => setLang(lang === "ru" ? "en" : "ru");
+    document.getElementById("lang-toggle").addEventListener("click", toggleLang);
+    document.getElementById("mobile-lang-toggle").addEventListener("click", toggleLang);
+
+    // ---------- Фильтры и поиск ----------
     filterInputs.forEach(input => input.addEventListener("change", () => {
       if (input.value === "all" && input.checked) {
         filterInputs.filter(item => item !== input).forEach(item => item.checked = false);
@@ -255,6 +406,7 @@
     }));
     search.addEventListener("input", renderGames);
 
+    // ---------- Галерея ----------
     grid.addEventListener("click", event => {
       const button = event.target.closest("[data-step]");
       if (!button) return;
@@ -267,6 +419,7 @@
       gallery.querySelector(".gallery-counter").textContent = `${current + 1} / ${game.images.length}`;
     });
 
+    // ---------- Тема ----------
     function setTheme(theme) {
       document.documentElement.dataset.theme = theme;
       localStorage.setItem("tangames-theme", theme);
@@ -278,7 +431,7 @@
     document.getElementById("mobile-theme-toggle").addEventListener("click", () =>
       setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
 
-    renderGames();
+    applyLang();
   </script>
 </body>
 
