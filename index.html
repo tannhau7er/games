@@ -20,8 +20,7 @@
           tg.requestFullscreen();
         }
 
-        const isMiniApp = Boolean(tg && (tg.initData || (tg.platform && tg.platform !== 'unknown')));
-        if (isMiniApp) {
+        if (tg.initData) {
           document.documentElement.classList.add('mini-app');
         }
       }

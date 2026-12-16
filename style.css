@@ -469,7 +469,7 @@ h1 {
     border-bottom: 1px solid var(--border);
   }
 
-  .is-tg-mini-app .mobile-header {
+  .mini-app .mobile-header {
     padding-top: calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px));
   }
 
