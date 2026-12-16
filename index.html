@@ -19,6 +19,11 @@
         if (tg.requestFullscreen) {
           tg.requestFullscreen();
         }
+
+        const isMiniApp = Boolean(tg && (tg.initData || (tg.platform && tg.platform !== 'unknown')));
+        if (isMiniApp) {
+          document.documentElement.classList.add('mini-app');
+        }
       }
     </script>
 </head>

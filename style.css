@@ -461,13 +461,16 @@ h1 {
   }
 
   .mobile-header {
-    height: 100px;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
     padding: 11px 18px;
     background: var(--surface);
     border-bottom: 1px solid var(--border);
+  }
+
+  .is-tg-mini-app .mobile-header {
+    padding-top: calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px));
   }
 
   .mobile-header .brand {
