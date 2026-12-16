@@ -12,20 +12,20 @@
   <link rel="apple-touch-icon" href="TanGamesLogo.png" sizes="180x180">
 
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <script>
-      const tg = window.Telegram?.WebApp;
-      if (tg) {
-        tg.ready();
-        tg.expand();
-        if (tg.requestFullscreen) {
-          tg.requestFullscreen();
-        }
-
-        if (tg.initData) {
-          document.documentElement.classList.add('mini-app');
-        }
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      if (tg.requestFullscreen) {
+        tg.requestFullscreen();
       }
-    </script>
+
+      if (tg.initData) {
+        document.documentElement.classList.add('mini-app');
+      }
+    }
+  </script>
 </head>
 
 <body>
@@ -104,15 +104,58 @@
 
   <script>
     // Замени demo-картинки и ссылки на свои. Для игры укажи реальный URL в поле url.
+    const translations = {
+      ru: {
+        search: "Поиск игр",
+        searchPlaceholder: "Название игры...",
+        genres: "Жанры",
+        all: "Все игры",
+        casual: "Казуальные",
+        strategy: "Стратегии",
+        adventure: "Приключения",
+        platformer: "Платформеры",
+        puzzle: "Головоломки",
+        racing: "Гонки",
+        catalog: "КАТАЛОГ",
+        description: "Выбирай игру и запускай прямо в браузере.",
+        play: "Играть",
+        theme: "Сменить тему",
+        empty: "Ничего не найдено."
+      },
+      en: {
+        search: "Search games",
+        searchPlaceholder: "Game title...",
+        genres: "Genres",
+        all: "All games",
+        casual: "Casual",
+        strategy: "Strategy",
+        adventure: "Adventure",
+        platformer: "Platformers",
+        puzzle: "Puzzle",
+        racing: "Racing",
+        catalog: "CATALOG",
+        description: "Choose a game and play directly in your browser.",
+        play: "Play",
+        theme: "Switch theme",
+        empty: "No games found."
+      }
+    };
     const games = [
       {
-        title: "Остров приключений", genre: "Приключения",
-        description: "Исследуй загадочный остров, собирай ресурсы и раскрывай его секреты.",
+        title: {
+          ru: "Ныряющий рыб",
+          en: "Diving Fih"
+        },
+        genre: "Казуальные",
+        description: {
+          ru: "Помоги маленькой рыбке проплыть как можно дальше не касаясь препятствий.",
+          en: "Help the little fish swim as far as possible without touching any obstacles."
+        },
         images: [
-          "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=720&q=75",
-          "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=720&q=75",
-          "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=720&q=75"
-        ], url: "#"
+          "Media/DivingFih_1.png",
+          "Media/DivingFih_2.png"
+        ],
+        url: "DivingFih"
       },
       {
         title: "Неоновая гонка", genre: "Гонки",
