@@ -432,6 +432,26 @@
       setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
 
     applyLang();
+
+    //Определяем есть ли telegram
+    (function() {
+        const isInsideTelegram = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData !== '';
+        const urlParams = new URLSearchParams(window.location.search);
+        const alreadyTried = sessionStorage.getItem('tg_redirect_tried');
+
+        if (isInsideTelegram || alreadyTried) {
+            return;
+        }
+
+        const tryOpenTelegramApp = () => {
+            sessionStorage.setItem('tg_redirect_tried', 'true');
+            const tgDeepLink = 'tg://resolve?domain=tangames_bot&appname=tangames';
+            window.location.href = tgDeepLink;
+        };
+
+        document.addEventListener('click', tryOpenTelegramApp, { once: true });
+        document.addEventListener('touchstart', tryOpenTelegramApp, { once: true });
+    })();
   </script>
 </body>
 
